@@ -1,0 +1,274 @@
+{
+  "name": "thesys.ai agent",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is Malik. How can I assist you today?",
+        "options": {
+          "responseMode": "streaming"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -768,
+        -128
+      ],
+      "id": "7f2cc329-5014-48c2-8956-47b4cbd3f432",
+      "name": "When chat message received",
+      "webhookId": "745688b5-77e7-4618-99f8-26c942567bbe"
+    },
+    {
+      "parameters": {
+        "content": "chat trigger)",
+        "height": 192,
+        "width": 150,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -800,
+        -144
+      ],
+      "typeVersion": 1,
+      "id": "bcf96725-a0c7-4f6e-9506-f2793b351289",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a conversational assistant.\nResponse naturally to the user \nDo not describe or explain formatting.\n\nBefore  answering anything always refer to the google sheets tool",
+          "enableStreaming": true
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -528,
+        -128
+      ],
+      "id": "4d80261a-873f-406b-91c5-8e9cd1d06e1b",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "c1/openai/gpt-5/v-20250930",
+          "mode": "list",
+          "cachedResultName": "c1/openai/gpt-5/v-20250930"
+        },
+        "responsesApiEnabled": false,
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -704,
+        112
+      ],
+      "id": "4a81d3e7-fbe3-428b-9d0c-0fbde385374e",
+      "name": "thesys",
+      "credentials": {
+        "openAiApi": {
+          "id": "4dF9SpAgXkoqJM6L",
+          "name": "Thesys.... 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -560,
+        112
+      ],
+      "id": "2b61f16a-e910-4c9a-a445-9e59f3481c91",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1sCLyIb3b8t1FnO4DfspSptuaF6176mMP1SOnXNr4bfE",
+          "mode": "list",
+          "cachedResultName": "emr data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sCLyIb3b8t1FnO4DfspSptuaF6176mMP1SOnXNr4bfE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 388714599,
+          "mode": "list",
+          "cachedResultName": "EMR Data Sheet ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sCLyIb3b8t1FnO4DfspSptuaF6176mMP1SOnXNr4bfE/edit#gid=388714599"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -416,
+        112
+      ],
+      "id": "f503ceb2-c173-43bf-acab-e10407b9bb3d",
+      "name": "EMR Data sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OdWEzjvQTGYciNBC",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1sCLyIb3b8t1FnO4DfspSptuaF6176mMP1SOnXNr4bfE",
+          "mode": "list",
+          "cachedResultName": "emr data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sCLyIb3b8t1FnO4DfspSptuaF6176mMP1SOnXNr4bfE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 388714599,
+          "mode": "list",
+          "cachedResultName": "EMR Data Sheet ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sCLyIb3b8t1FnO4DfspSptuaF6176mMP1SOnXNr4bfE/edit#gid=388714599"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -288,
+        128
+      ],
+      "id": "77516225-508d-4240-8d23-8f1868b4a0da",
+      "name": "total given prescription",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OdWEzjvQTGYciNBC",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Thesys modle",
+        "width": 150,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -736,
+        80
+      ],
+      "typeVersion": 1,
+      "id": "7f9ead87-1891-47ef-a6f3-7fb4923a2a51",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "You are a conversational assistant.\nResponse naturally to the user \nDo not describe or explain formatting.\n\nBefore  answering anything always refer to the google sheets tool",
+        "width": 224
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -528,
+        -240
+      ],
+      "typeVersion": 1,
+      "id": "1a9101a0-ca58-4586-a835-fa1e6c4a47e9",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "\n\n\n\n\n\n\n\n\nMy medical Data table from ",
+        "width": 150,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -448,
+        128
+      ],
+      "typeVersion": 1,
+      "id": "6d733f01-6c16-48ee-9397-a0b94adc9b65",
+      "name": "Sticky Note3"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "thesys": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "EMR Data sheet": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "total given prescription": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "a8d53d3c-be5f-4ba3-a193-7f15f0302fb0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "13bfe4f1956b3b4b6c622738ff2703a2869bc9dc5d1a5a12b0bbd1a5d96ca6eb"
+  },
+  "id": "raI5ua6s3hximbY5br_9g",
+  "tags": []
+}
